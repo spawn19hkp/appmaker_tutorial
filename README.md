@@ -1,38 +1,15 @@
-# Appmaker Tutorial Pages (Modernized)
+# Appmaker Academy
 
-This package contains modern, mobile-first versions of:
-- index.html (Lesson 1)
-- step-2.html ... step-8.html (Lessons 2–8)
-
-## Folder structure
-Keep the folder structure exactly as-is:
-
-appmaker_tutorial_modern/
-  index.html
-  step-2.html
-  ...
-  step-8.html
-  assets/
-    css/app.css
-    js/app.js
-  img/
-    logo.svg
-    favicon.ico
+Appmaker Academy is a static, multilingual catalogue of 58 lessons across eight courses. Both `index.html` and `Tutorial_Videos/index.html` serve the catalogue. Each original lesson remains a standalone HTML document. No build step or additional hosting service is required.
 
 ## Deploy
-Deploy with `index.html` at your deployment root as the primary tutorial hub page.  
-That root hub contains the lesson cards and those cards should link to pages inside `Tutorial_Videos/*.html`.
 
-Inside each `Tutorial_Videos/*.html` lesson page, keep relative references intact:
-- shared CSS/JS assets should use `../assets/...`
-- shared images should use `../img/...`
+Keep the deployment root at `/tutorial/`. Upload the production package as a unit so the shared scripts, styles, SVGs and HTML stay in sync. Check for stale cached copies of `assets/js/app.js` and `assets/css/app.css` on release.
 
-Expected path examples (to validate your deploy):
-- Root hub page: `/index.html`
-- Nested lesson page: `/Tutorial_Videos/basic-1.html`
-- Shared asset references from a lesson page: `../assets/css/app.css`, `../assets/js/app.js`, `../img/logo.svg`  
-  (which resolve to `/assets/css/app.css`, `/assets/js/app.js`, and `/img/logo.svg`)
-
+- Keep filenames and capitalisation exactly as published. Never redirect lesson links through a hub or a course.
+- Use relative paths to `assets/`, `img/` and `Tutorial_Videos/`. Lessons use `../assets/`, `../img/` and sibling filenames.
+- Maintain the original filename and translation key pairs in `assets/js/catalogue.js`. The catalogue drives search, the optional syllabus dialog and progress totals.
+- Keep previous visits in `am_visited_lessons`. Only a completion action or YouTube's ended event sets an entry in `am_completed_lessons`. The last lesson, theme and language are also stored locally.
 
 ## Production package contents
 
@@ -181,31 +158,33 @@ Localized lesson titles are supported in English, Sinhala, and Tamil. Keep all t
 ## Notes
 - Videos are lazy-loaded (iframe `data-src`) for better performance on mobile.
 - Theme toggle (dark/light) is saved to localStorage.
-- Hub/background rendering standard: the dark gradient must remain continuous for the full page height (no white area after first card row), including while scrolling on mobile/tablet/desktop.
+- Both themes use the same responsive layout. The initial theme follows the system until the visitor makes a selection.
 
 ## YouTube embed reliability
 - v2 fix: iframes keep `data-src` and are promoted to `src` via `initLazyVideo` (IntersectionObserver + fallback), while still including `referrerpolicy="strict-origin-when-cross-origin"` to avoid YouTube Error 153 in some environments.
 
 
-## Visual QA checks (AI-friendly)
-A Playwright visual smoke check is included to catch console/runtime issues and blank/missing lesson text like the issues in `other-7`, `other-8`, and `after-launch-4`. The pass now starts from `index.html` and then checks targeted lesson pages.
+## Browser checks
 
-### What it checks
-- Captures console errors and page errors for every page in the list
-- Hero title exists
-- Footer title + footer description exist on the right card
-- For Other Features pages, lesson list items 7 and 8 have non-empty title/description
-- Saves full-page screenshots to `tests/visual/artifacts/`
+With Playwright and Chromium available, run the following from the repository root. The temporary parent serves the repository under the production path.
 
-### Run locally
-1. Start a static server from repo root:
-   - `python -m http.server 4173`
-2. In another terminal run:
-   - `npx playwright install chromium`
-   - `node tests/visual/check-pages.mjs`
+```sh
+parent=$(mktemp -d)
+ln -s "$PWD" "$parent/tutorial"
+python3 -m http.server 4173 --directory "$parent"
+```
 
-Optional base URL override:
-- `VISUAL_BASE_URL=http://127.0.0.1:4173 node tests/visual/check-pages.mjs`
+From another terminal in the repository, run both suites.
+
+```sh
+export VISUAL_BASE_URL=http://127.0.0.1:4173/tutorial
+node tests/visual/compatibility.mjs
+node tests/visual/check-pages.mjs
+```
+
+The first suite compares all published HTML paths, both directory URLs and original video mappings with the baseline in `tests/visual/urls.json`. It checks fresh direct visits, query strings, anchors, language persistence, course links, search, old visits, completion, undo and resume. Keep the baseline independent of the current catalogue. Add new public pages to the baseline when published.
+
+The second suite captures desktop, tablet and mobile screenshots in `tests/visual/artifacts/` and checks layout and content. Both suites isolate third-party traffic. The completion test simulates YouTube player events. Check live playback, analytics, advertising and external destinations separately before releasing.
 
 ## QA / Validation checklist
 
@@ -238,7 +217,7 @@ Use this quick validation flow after any content, metadata, or lesson-order upda
 ### Quick validation for new sections
 Use this concise list specifically for the newer sections (**Specialised Templates**, **E-commerce Template**, **Web Edge**):
 
-- Verify section card links from `index.html` open the first lesson of each section.
+- Verify each course title opens its syllabus and each start or resume link opens the expected lesson.
 - Verify declared totals remain correct: `3` (Specialised Templates), `9` (E-commerce Template), `13` (Web Edge).
 - Verify first, middle, and last lesson pages in each of the three sections:
   - correct YouTube `data-src`,
