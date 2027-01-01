@@ -10,8 +10,9 @@ const PAGES = [
 ];
 
 const VIEWPORTS = [
+  { name: 'tablet', viewport: { width: 768, height: 1024 }, colorScheme:'dark', lang:'ta' },
   { name: 'desktop', viewport: { width: 1365, height: 768 } },
-  { name: 'mobile-iphone', viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }
+  { name: 'mobile-iphone', lang:'si', viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }
 ];
 
 const BASE_URL = process.env.VISUAL_BASE_URL || 'http://127.0.0.1:4173';
@@ -28,11 +29,15 @@ const browser = await chromium.launch({ headless: true });
 for (const view of VIEWPORTS) {
   const context = await browser.newContext({
     viewport: view.viewport,
+    colorScheme: view.colorScheme,
     deviceScaleFactor: view.deviceScaleFactor,
     isMobile: view.isMobile,
     hasTouch: view.hasTouch
   });
 
+  // Avoid analytics traffic and variable third-party embeds during layout checks.
+  await context.route('https://**', route => route.fulfill({body:'',contentType:'text/html'}));
+  if (view.lang) await context.addInitScript(lang => { if (window === window.top && location.protocol.startsWith('http')) localStorage.setItem('am_tutorial_lang', lang); }, view.lang);
   for (const rel of PAGES) {
     const page = await context.newPage();
     const url = `${BASE_URL}/${rel}`;
@@ -52,46 +57,29 @@ for (const view of VIEWPORTS) {
 
     await page.goto(url, { waitUntil: 'networkidle' });
 
-    const checks = await page.evaluate(() => {
-      const q = s => document.querySelector(s);
-      const txt = s => (q(s)?.textContent || '').trim();
-
-      const allLessonItems = [...document.querySelectorAll('.lesson-item')];
-      const emptyTitles = allLessonItems
-        .map((item, idx) => ({ idx: idx + 1, text: (item.querySelector('.t')?.textContent || '').trim() }))
-        .filter(x => !x.text)
-        .map(x => x.idx);
-
-      const emptyDescs = allLessonItems
-        .map((item, idx) => ({ idx: idx + 1, text: (item.querySelector('.d')?.textContent || '').trim() }))
-        .filter(x => !x.text)
-        .map(x => x.idx);
-
-      const footerHeading = txt('.grid .card.lesson-list:nth-of-type(2) h2');
-      const footerBody = txt('.grid .card.lesson-list:nth-of-type(2) .lead');
-
-      return {
-        h1: txt('#lesson-title'),
-        footerHeading,
-        footerBody,
-        emptyTitles,
-        emptyDescs
+    const issues = await page.evaluate(() => {
+      const problems = [];
+      const requireText = selector => {
+        if (!document.querySelector(selector)?.textContent.trim()) problems.push('Missing ' + selector);
       };
+      if (document.documentElement.scrollWidth > innerWidth) problems.push('Horizontal overflow');
+      if (document.querySelector('.lesson')) {
+        for (const selector of ['#lesson-title', '.about h2', '.about p', '.about h2 + p',
+          '.lesson-item[aria-current]', '#complete']) requireText(selector);
+        if (!document.querySelector('iframe[data-src]')) problems.push('Missing video');
+        const items = document.querySelectorAll('.lesson-item');
+        if (items.length !== document.querySelector('aside progress')?.max) problems.push('Wrong course total');
+        items.forEach((item,i) => {
+          if (!item.querySelector('[data-i18n]')?.textContent.trim()) problems.push('Empty lesson ' + (i+1));
+        });
+      } else {
+        requireText('#hub-title');
+        requireText('.feature h2');
+        if (document.querySelectorAll('.section-card').length !== 8) problems.push('Expected eight courses');
+      }
+      return problems;
     });
-
-    const isLessonPage = rel.startsWith('Tutorial_Videos/');
-    if (isLessonPage && !checks.h1) errors.push('Missing hero lesson title (#lesson-title)');
-    if (isLessonPage && !checks.footerHeading) errors.push('Missing footer heading text on right card');
-    if (isLessonPage && !checks.footerBody) errors.push('Missing footer body text on right card');
-
-    if (rel.includes('other-7') || rel.includes('other-8')) {
-      if (checks.emptyTitles.includes(7) || checks.emptyTitles.includes(8)) {
-        errors.push(`Lesson list has empty title(s) at position(s): ${checks.emptyTitles.join(', ')}`);
-      }
-      if (checks.emptyDescs.includes(7) || checks.emptyDescs.includes(8)) {
-        errors.push(`Lesson list has empty description(s) at position(s): ${checks.emptyDescs.join(', ')}`);
-      }
-    }
+    errors.push(...issues);
 
     const shot = path.join(OUT_DIR, `${view.name}__${rel.replace(/[/.]/g, '_')}.png`);
     await page.screenshot({ path: shot, fullPage: true });
