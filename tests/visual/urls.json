@@ -45,7 +45,7 @@
   },
   "Tutorial_Videos/basic-1.html": {
     "key": "basic1.title",
-    "video": "https://www.youtube.com/embed/6DC0-MQug2c?enablejsapi=1"
+    "video": "https://www.youtube.com/embed/IId-GC158DM?enablejsapi=1"
   },
   "Tutorial_Videos/basic-10.html": {
     "key": "basic10.title",
@@ -257,5 +257,21 @@
   },
   "step-8.html": {
     "legacy": "index.html"
+  },
+  "Tutorial_Videos/basic-11.html": {
+    "key": "basic11.title",
+    "video": "https://www.facebook.com/share/v/19joZUsWiy/"
+  },
+  "Tutorial_Videos/advanced-8.html": {
+    "key": "advanced8.title",
+    "video": "https://www.youtube.com/embed/TjI6ztenqlE?enablejsapi=1"
+  },
+  "Tutorial_Videos/spark-1.html": {
+    "key": "spark1.title",
+    "video": "https://www.youtube.com/embed/qa6rwguBSkQ?enablejsapi=1"
+  },
+  "Tutorial_Videos/telegram-1.html": {
+    "key": "telegram1.title",
+    "video": "https://www.youtube.com/embed/N8VUiY-1pLs?enablejsapi=1"
   }
 }

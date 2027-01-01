@@ -14,6 +14,20 @@
 
   const i18n = {
   "en": {
+    "section9.title": "Appmaker Spark",
+    "section9.desc": "Build your first app with Appmaker Spark.",
+    "section10.title": "Paid Telegram Channels",
+    "section10.desc": "Set up paid access to a Telegram channel with Signup.lk.",
+    "basic11.title": "Edit Your Appmaker Profile",
+    "basic11.desc": "Update your profile details in Appmaker and save your changes.",
+    "facebook": "Watch on Facebook",
+    "return": "After watching, return here to mark this lesson as complete.",
+    "advanced8.title": "Connect an External API with API Page",
+    "advanced8.desc": "Set up a GET or POST request, map inputs and display JSON data. Test your API Page before publishing.",
+    "spark1.title": "Create an App with Appmaker Spark",
+    "spark1.desc": "Follow the steps in Appmaker Spark to create a new app.",
+    "telegram1.title": "Create a Paid Telegram Channel with Signup.lk",
+    "telegram1.desc": "Use Signup.lk to let members pay to join your Telegram channel.",
     "support": "Support",
     "shortSearch": "Search tutorials",
     "navigation": "Lesson navigation",
@@ -290,7 +304,7 @@
     "send": "Send notifications",
     "live": "Publish my app",
     "new": "New to Appmaker?",
-    "first": "Create your first app from registration to publishing in 10 simple lessons.",
+    "first": "Create your first app from registration to publishing in 11 simple lessons.",
     "start": "Start learning",
     "resume": "Continue learning",
     "quick": "What do you want to do?",
@@ -312,6 +326,20 @@
     "flow": "Google Play Store publishing changes"
   },
   "si": {
+    "section9.title": "Appmaker Spark",
+    "section9.desc": "Appmaker Spark සමඟ ඔබේ පළමු ඇප් එක සාදන්න.",
+    "section10.title": "ගෙවීම් සහිත Telegram නාලිකා",
+    "section10.desc": "Signup.lk මඟින් ඔබේ Telegram නාලිකාවට ගෙවා එක් වීමේ පහසුකම සකසන්න.",
+    "basic11.title": "ඔබේ Appmaker පැතිකඩ සංස්කරණය කරන්න",
+    "basic11.desc": "Appmaker හි ඔබේ පැතිකඩේ තොරතුරු වෙනස් කර සුරකින්න.",
+    "facebook": "Facebook හි බලන්න",
+    "return": "වීඩියෝව බැලූ පසු මෙතැනට නැවත පැමිණ පාඩම අවසන් කළ ලෙස සලකුණු කරන්න.",
+    "advanced8.title": "API Page මඟින් බාහිර API එකක් සම්බන්ධ කරන්න",
+    "advanced8.desc": "GET හෝ POST ඉල්ලීමක් සකසා, ආදාන සම්බන්ධ කර JSON දත්ත පෙන්වන්න. පළ කිරීමට පෙර API Page එක පරීක්ෂා කරන්න.",
+    "spark1.title": "Appmaker Spark සමඟ ඇප් එකක් සාදන්න",
+    "spark1.desc": "අලුත් ඇප් එකක් සාදන හැටි Appmaker Spark සමඟ පියවරෙන් පියවර ඉගෙන ගන්න.",
+    "telegram1.title": "Signup.lk සමඟ ගෙවීම් සහිත Telegram නාලිකාවක් සාදන්න",
+    "telegram1.desc": "ඔබේ Telegram නාලිකාවට ගෙවා එක් වීමට සාමාජිකයන්ට Signup.lk මඟින් පහසුකම් සලසන්න.",
     "support": "සහාය",
     "shortSearch": "පාඩම් සොයන්න",
     "navigation": "පාඩම් අතර යන්න",
@@ -584,7 +612,7 @@
     "send": "දැනුම්දීම් යවන්න",
     "live": "ඇප් එක පළ කරන්න",
     "new": "Appmaker භාවිතයට අලුත්ද?",
-    "first": "ලියාපදිංචියේ සිට පළ කිරීම දක්වා සරල පාඩම් 10කින් ඔබේ පළමු ඇප් එක සාදන්න.",
+    "first": "ලියාපදිංචියේ සිට පළ කිරීම දක්වා සරල පාඩම් 11කින් ඔබේ පළමු ඇප් එක සාදන්න.",
     "start": "ඉගෙන ගන්න පටන් ගන්න",
     "resume": "දිගටම ඉගෙන ගන්න",
     "quick": "ඔබට කරන්න අවශ්‍ය මොකක්ද?",
@@ -610,6 +638,20 @@
     "basic10.title": "ඇප් එක පළ කර ඉක්මනින් අනුමැතිය ලබා ගන්නා හැටි"
   },
   "ta": {
+    "section9.title": "Appmaker Spark",
+    "section9.desc": "Appmaker Spark மூலம் உங்கள் முதல் ஆப்பை உருவாக்குங்கள்.",
+    "section10.title": "கட்டண Telegram சேனல்கள்",
+    "section10.desc": "Signup.lk மூலம் Telegram சேனலுக்குக் கட்டண அணுகலை அமைக்கவும்.",
+    "basic11.title": "உங்கள் Appmaker சுயவிவரத்தைத் திருத்துங்கள்",
+    "basic11.desc": "Appmaker இல் உங்கள் சுயவிவரத் தகவல்களைத் திருத்திச் சேமியுங்கள்.",
+    "facebook": "Facebook இல் பார்க்கவும்",
+    "return": "வீடியோவைப் பார்த்த பிறகு இங்கே திரும்பி இந்தப் பாடத்தை முடித்ததாகக் குறிக்கவும்.",
+    "advanced8.title": "API Page மூலம் வெளிப்புற API ஒன்றை இணைக்கவும்",
+    "advanced8.desc": "GET அல்லது POST கோரிக்கையை அமைத்து, உள்ளீடுகளை இணைத்து JSON தரவைக் காட்டுங்கள். வெளியிடும் முன் API Page ஐச் சோதியுங்கள்.",
+    "spark1.title": "Appmaker Spark மூலம் ஆப்பை உருவாக்குங்கள்",
+    "spark1.desc": "Appmaker Spark இல் புதிய ஆப்பை உருவாக்கும் படிகளைப் பின்பற்றுங்கள்.",
+    "telegram1.title": "Signup.lk மூலம் கட்டண Telegram சேனலை உருவாக்குங்கள்",
+    "telegram1.desc": "உங்கள் Telegram சேனலில் உறுப்பினர்கள் கட்டணம் செலுத்திச் சேர Signup.lk ஐப் பயன்படுத்துங்கள்.",
     "support": "உதவி",
     "shortSearch": "பாடங்களைத் தேடுங்கள்",
     "navigation": "பாட வழிசெலுத்தல்",
@@ -882,7 +924,7 @@
     "send": "அறிவிப்புகள் அனுப்பவும்",
     "live": "ஆப்பை வெளியிடவும்",
     "new": "Appmaker உங்களுக்குப் புதிதா?",
-    "first": "பதிவு முதல் வெளியீடு வரை 10 எளிய பாடங்களில் உங்கள் முதல் ஆப்பை உருவாக்குங்கள்.",
+    "first": "பதிவு முதல் வெளியீடு வரை 11 எளிய பாடங்களில் உங்கள் முதல் ஆப்பை உருவாக்குங்கள்.",
     "start": "கற்கத் தொடங்குங்கள்",
     "resume": "தொடர்ந்து கற்கவும்",
     "quick": "நீங்கள் என்ன செய்ய விரும்புகிறீர்கள்?",
@@ -1080,7 +1122,10 @@
     langSelect.value = lang;
     each('[data-i18n]', el => el.textContent = t(el.dataset.i18n));
     each('[data-label]', el => el.setAttribute('aria-label', t(el.dataset.label)));
-    if (lesson) $('iframe').title = title(lesson);
+    if (lesson) {
+      const frame = $('.video iframe');
+      if (frame) frame.title = title(lesson);
+    }
     else {
       input.placeholder = t('shortSearch');
       search();
@@ -1099,6 +1144,9 @@
     basic10: 'publish publishing approval release live',
     afterlaunch3: 'push notifications alerts messages',
     advanced2: 'pdf document upload',
+    advanced8: 'endpoint methods input variables output payload dropdown external APIs',
+    basic11: 'edit account settings profile facebook',
+    telegram1: 'subscription membership signup.lk paid channel',
     advanced4: 'forms surveys',
     afterlaunch1: 'performance analytics statistics reports',
     ecommerce1: 'shop ecommerce online store',
@@ -1227,7 +1275,8 @@
     }));
     // Attach to the original iframe only after lazy loading. Playback still works
     // when the API script is unavailable, and manual completion remains available.
-    const frame = $('iframe');
+    const frame = $('.video iframe');
+    if (!frame) return; // Facebook opens in a separate tab.
     frame.addEventListener('load', () => {
       if (!frame.src) return;
       window.onYouTubeIframeAPIReady = () => {

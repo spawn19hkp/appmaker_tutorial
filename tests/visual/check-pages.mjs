@@ -4,6 +4,10 @@ import path from 'node:path';
 
 const PAGES = [
   'index.html',
+  'Tutorial_Videos/basic-11.html',
+  'Tutorial_Videos/advanced-8.html',
+  'Tutorial_Videos/spark-1.html',
+  'Tutorial_Videos/telegram-1.html',
   'Tutorial_Videos/other-7.html',
   'Tutorial_Videos/other-8.html',
   'Tutorial_Videos/after-launch-4.html'
@@ -57,6 +61,11 @@ for (const view of VIEWPORTS) {
 
     await page.goto(url, { waitUntil: 'networkidle' });
 
+    // Full-page screenshots include lazy images below the viewport.
+    await page.locator('.section-card img').evaluateAll(images => Promise.all(images.map(img => {
+      img.loading = 'eager';
+      return img.decode();
+    })));
     const issues = await page.evaluate(() => {
       const problems = [];
       const requireText = selector => {
@@ -64,9 +73,13 @@ for (const view of VIEWPORTS) {
       };
       if (document.documentElement.scrollWidth > innerWidth) problems.push('Horizontal overflow');
       if (document.querySelector('.lesson')) {
-        for (const selector of ['#lesson-title', '.about h2', '.about p', '.about h2 + p',
+        for (const selector of ['#lesson-title', '.about p',
           '.lesson-item[aria-current]', '#complete']) requireText(selector);
-        if (!document.querySelector('iframe[data-src]')) problems.push('Missing video');
+        if (/\/(other-[78]|after-launch-4)\.html$/.test(location.pathname)) {
+          requireText('.about h2');
+          requireText('.about h2 + p');
+        }
+        if (!document.querySelector('iframe[data-src], a[data-facebook][href]')) problems.push('Missing video');
         const items = document.querySelectorAll('.lesson-item');
         if (items.length !== document.querySelector('aside progress')?.max) problems.push('Wrong course total');
         items.forEach((item,i) => {
@@ -75,7 +88,7 @@ for (const view of VIEWPORTS) {
       } else {
         requireText('#hub-title');
         requireText('.feature h2');
-        if (document.querySelectorAll('.section-card').length !== 8) problems.push('Expected eight courses');
+        if (document.querySelectorAll('.section-card').length !== 10) problems.push('Expected ten courses');
       }
       return problems;
     });

@@ -11,11 +11,16 @@ ASSET_JS = ROOT / "assets/js/app.js"
 ASSET_CSS = ROOT / "assets/css/app.css"
 
 EXPECTED_RANGES = {
-    "basic": range(1, 10),
-    "after-launch": range(1, 4),
-    "advanced": range(1, 7),
+    "basic": range(1, 12),
+    "after-launch": range(1, 5),
+    "advanced": range(1, 9),
     "versa-ai": range(1, 5),
-    "other": range(1, 7),
+    "other": range(1, 9),
+    "specialised-templates": range(1, 4),
+    "ecommerce-template": range(1, 10),
+    "web-edge": range(1, 14),
+    "spark": range(1, 2),
+    "telegram": range(1, 2),
 }
 
 
@@ -70,14 +75,12 @@ def check_hub_and_breadcrumb_links() -> CheckResult:
     issues: list[str] = []
     href_pattern = re.compile(r'href="([^"]+)"')
 
-    # Hub cards
-    index_path = TUTORIAL_DIR / "index.html"
-    index_text = _read(index_path)
-    for href in re.findall(r'<a class="section-card" href="([^"]+)"', index_text):
-        if href.startswith("http"):
-            continue
-        if not (TUTORIAL_DIR / href).exists():
-            issues.append(f"Hub card target missing: {href}")
+    for hub in (ROOT / "index.html", TUTORIAL_DIR / "index.html"):
+        cards = re.findall(r'<article class="section-card card"[^>]*>(.*?)</article>', _read(hub), re.S)
+        targets = [hub.parent / href for card in cards for href in href_pattern.findall(card)]
+        expected = {TUTORIAL_DIR / f"{prefix}-1.html" for prefix in EXPECTED_RANGES}
+        if set(targets) != expected or len(targets) != len(expected):
+            issues.append(f"Incorrect course links in {hub.relative_to(ROOT)}")
 
     # Breadcrumbs
     for path in sorted(TUTORIAL_DIR.glob("*.html")):
@@ -91,7 +94,7 @@ def check_hub_and_breadcrumb_links() -> CheckResult:
         for href in href_pattern.findall(nav_match.group(0)):
             if href.startswith("http"):
                 continue
-            if not (TUTORIAL_DIR / href).exists():
+            if not (TUTORIAL_DIR / href.split("#")[0]).exists():
                 issues.append(f"Broken breadcrumb link in {path.name}: {href}")
 
     return CheckResult("Hub cards + breadcrumb links", not issues, issues or ["All hub card and breadcrumb href targets resolve to existing files."])
@@ -101,34 +104,26 @@ def check_prev_next_boundaries() -> CheckResult:
     issues: list[str] = []
 
     for prefix, number_range in EXPECTED_RANGES.items():
-        first = TUTORIAL_DIR / f"{prefix}-{min(number_range)}.html"
-        last = TUTORIAL_DIR / f"{prefix}-{max(number_range)}.html"
-
-        first_text = _read(first)
-        last_text = _read(last)
-
-        if not re.search(r'<a class="btn" href="#" aria-disabled="true"><span>Previous</span></a>', first_text):
-            issues.append(f"{first.name}: previous button should be disabled on first lesson")
-        if not re.search(r'<a class="btn" href="#" aria-disabled="true"><span>Next</span></a>', last_text):
-            issues.append(f"{last.name}: next button should be disabled on last lesson")
-
         for i in number_range:
             path = TUTORIAL_DIR / f"{prefix}-{i}.html"
+            if not path.exists():
+                issues.append(f"Missing {path.name}")
+                continue
             text = _read(path)
-            for label in ("Previous", "Next"):
-                m = re.search(rf'<a class="btn" href="([^"]+)" aria-disabled="(true|false)"><span>{label}</span></a>', text)
-                if not m:
-                    issues.append(f"{path.name}: missing {label.lower()} action button")
-                    continue
-                href, disabled = m.groups()
-                if disabled == "false" and href != "#" and not (TUTORIAL_DIR / href).exists():
-                    issues.append(f"{path.name}: {label.lower()} target not found ({href})")
+            links = re.findall(r'<a class="btn" href="([^"]+)"', text)
+            expected = [f"{prefix}-{i-1}.html"] if i > 1 else []
+            expected.append(f"{prefix}-{i+1}.html" if i+1 in number_range else "../index.html#courses")
+            if links != expected:
+                issues.append(f"{path.name}: expected {expected}, found {links}")
+            syllabus = re.findall(r'class="lesson-item" href="([^"]+)"', text)
+            if syllabus != [f"{prefix}-{j}.html" for j in number_range]:
+                issues.append(f"{path.name}: incomplete or out-of-order syllabus")
 
     return CheckResult("Prev/next boundary integrity", not issues, issues or ["Prev/next controls are valid including section boundaries."])
 
 
 def _extract_locale_keys(js_text: str, locale: str) -> set[str]:
-    start = re.search(rf"{locale}:\s*\{{", js_text)
+    start = re.search(rf'"{locale}":\s*\{{', js_text)
     if not start:
         return set()
 
@@ -210,7 +205,7 @@ def main() -> int:
         for line in result.details:
             print(f"   - {line}")
 
-    return 0
+    return 0 if all(result.passed for result in checks) else 1
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Appmaker Academy
 
-Appmaker Academy is a static, multilingual catalogue of 58 lessons across eight courses. Both `index.html` and `Tutorial_Videos/index.html` serve the catalogue. Each original lesson remains a standalone HTML document. No build step or additional hosting service is required.
+Appmaker Academy is a static, multilingual catalogue of 62 lessons across ten courses. Both `index.html` and `Tutorial_Videos/index.html` serve the catalogue. Each original lesson remains a standalone HTML document. No build step or additional hosting service is required.
 
 ## Deploy
 
@@ -38,17 +38,31 @@ mkdir -p dist && zip -r dist/appmaker-production.zip index.html step-2.html step
 This creates `dist/appmaker-production.zip` containing only deployable static site files.
 
 ## Tutorial structure
-The primary lesson content is organized under `Tutorial_Videos/` into eight active sections (**58 total lessons**):
-- Basic: 10 lessons (`basic-1.html` to `basic-10.html`)
+The primary lesson content is organized under `Tutorial_Videos/` into ten active sections (**62 total lessons**):
+- Basic: 11 lessons (`basic-1.html` to `basic-11.html`)
 - After Launch: 4 lessons (`after-launch-1.html` to `after-launch-4.html`)
-- Advanced: 7 lessons (`advanced-1.html` to `advanced-7.html`)
+- Advanced: 8 lessons (`advanced-1.html` to `advanced-8.html`)
 - Versa AI: 4 lessons (`versa-ai-1.html` to `versa-ai-4.html`)
 - Other Features: 8 lessons (`other-1.html` to `other-8.html`)
 - Specialised Templates: 3 lessons (`specialised-templates-1.html` to `specialised-templates-3.html`)
 - E-commerce Template: 9 lessons (`ecommerce-template-1.html` to `ecommerce-template-9.html`)
 - Web Edge: 13 lessons (`web-edge-1.html` to `web-edge-13.html`)
+- Appmaker Spark: 1 lesson (`spark-1.html`)
+- Paid Telegram Channels with Signup.lk: 1 lesson (`telegram-1.html`)
 
 Top-level `step-2.html` through `step-8.html` are legacy redirect pages, not the primary lesson content.
+
+## Academy video updates
+
+| Lesson | Source |
+|---|---|
+| Registration, Basic 1 | [YouTube](https://youtu.be/IId-GC158DM) |
+| Profile editing, Basic 11 | [Facebook](https://www.facebook.com/share/v/19joZUsWiy/) |
+| API Page, Advanced 8 | [YouTube](https://youtu.be/TjI6ztenqlE) |
+| Appmaker Spark | [YouTube](https://youtu.be/qa6rwguBSkQ) |
+| Paid Telegram channel with Signup.lk | [YouTube](https://youtu.be/N8VUiY-1pLs) |
+
+The profile lesson opens Facebook in a separate tab. Return to the lesson and mark it complete manually. Existing lesson numbers and URLs stay unchanged.
 
 ## Tutorial mapping updates (April 2026)
 

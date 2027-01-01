@@ -42,6 +42,10 @@ const academyCourses = {
       {
         "file": "basic-10.html",
         "key": "basic10"
+      },
+      {
+        "file": "basic-11.html",
+        "key": "basic11"
       }
     ]
   },
@@ -96,6 +100,10 @@ const academyCourses = {
       {
         "file": "advanced-7.html",
         "key": "advanced7"
+      },
+      {
+        "file": "advanced-8.html",
+        "key": "advanced8"
       }
     ]
   },
@@ -269,6 +277,24 @@ const academyCourses = {
       {
         "file": "web-edge-13.html",
         "key": "webedge13"
+      }
+    ]
+  },
+  "spark": {
+    "key": "section9",
+    "lessons": [
+      {
+        "file": "spark-1.html",
+        "key": "spark1"
+      }
+    ]
+  },
+  "telegram": {
+    "key": "section10",
+    "lessons": [
+      {
+        "file": "telegram-1.html",
+        "key": "telegram1"
       }
     ]
   }

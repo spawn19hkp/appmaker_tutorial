@@ -60,14 +60,16 @@ When updating this file, also update the **Change log** at the bottom.
 
 | Section | Section slug | i18n section keys | Total lessons |
 |---|---|---|---:|
-| Basic Lessons – Create Your First App | `basic` | `section1.*` | 10 |
+| Basic Lessons – Create Your First App | `basic` | `section1.*` | 11 |
 | Things to Do After Launch | `after-launch` | `section2.*` | 4 |
-| Advanced Page Creation Options | `advanced` | `section3.*` | 7 |
+| Advanced Page Creation Options | `advanced` | `section3.*` | 8 |
 | App Creation Using Versa AI | `versa-ai` | `section4.*` | 4 |
 | Other Features | `other` | `section5.*` | 8 |
 | Specialised Templates | `specialised-templates` | `section6.*` | 3 |
 | E-commerce Template | `ecommerce-template` | `section7.*` | 9 |
 | Web Edge | `web-edge` | `section8.*` | 13 |
+| Appmaker Spark | `spark` | `section9.*` | 1 |
+| Paid Telegram Channels | `telegram` | `section10.*` | 1 |
 
 ---
 
@@ -87,6 +89,7 @@ When updating this file, also update the **Change log** at the bottom.
 | 8 | `Tutorial_Videos/basic-8.html` | `basic8` | How to Change Your App Logo |
 | 9 | `Tutorial_Videos/basic-9.html` | `basic9` | Before You Publish — Add Contact Info, Privacy Policy & About Us |
 | 10 | `Tutorial_Videos/basic-10.html` | `basic10` | How to Publish Your App & Get Approval Fast |
+| 11 | `Tutorial_Videos/basic-11.html` | `basic11` | Edit Your Appmaker Profile |
 
 ### Things to Do After Launch
 
@@ -108,6 +111,7 @@ When updating this file, also update the **Change log** at the bottom.
 | 5 | `Tutorial_Videos/advanced-5.html` | `advanced5` | How to Auto-Update Your Page with RSS Feeds |
 | 6 | `Tutorial_Videos/advanced-6.html` | `advanced6` | How to Add a Voting (Poll) Feature to Your App |
 | 7 | `Tutorial_Videos/advanced-7.html` | `advanced7` | How to Create Custom Quizzes & MCQs in Your Education App! |
+| 8 | `Tutorial_Videos/advanced-8.html` | `advanced8` | Connect an External API with API Page |
 
 ### App Creation Using Versa AI
 
@@ -173,6 +177,13 @@ When updating this file, also update the **Change log** at the bottom.
 
 ---
 
+### Single-lesson courses
+
+| Course | File | i18n prefix | Topic |
+|---|---|---|---|
+| Appmaker Spark | `Tutorial_Videos/spark-1.html` | `spark1` | Create an app with Spark |
+| Paid Telegram Channels | `Tutorial_Videos/telegram-1.html` | `telegram1` | Create a paid Telegram channel with Signup.lk |
+
 ## Academy page format
 
 Use `index.html` and `Tutorial_Videos/basic-2.html` as the current hub and lesson templates. Both hubs share the same interface. Their relative paths differ by one directory. Keep the case of `Tutorial_Videos/` and every original filename. Every lesson URL must work on its own under `/tutorial/`, without a redirect, intermediate page, or prior browsing state.
@@ -188,10 +199,10 @@ Use `.hero`, `.search`, `.feature`, `.tasks` and `#courses`. Course cards are ar
 ### Lessons
 
 - Keep the breadcrumb, `#lesson-title`, lesson position, `.video .ratio`, `.actions`, `#complete`, syllabus and `.about` in mobile reading order.
-- Preserve the iframe, its exact `data-src` including `enablejsapi=1`, lazy loading, referrer policy and permissions. Retain external resources alongside the description.
+- For YouTube, preserve the iframe, its exact `data-src` including `enablejsapi=1`, lazy loading, referrer policy and permissions. Retain external resources alongside the description.
 - Previous and next use sibling filenames. Omit Previous for the first lesson. The last lesson links back to all tutorials.
 - Use an ordered list of real lesson links with the current link marked `aria-current="page"`. Put the list in a native details element. On desktop the syllabus stays beside the player.
-- Keep static English fallback text and add English, Sinhala and Tamil values for each key in the shared dictionary. Lesson keys end with `.title`, `.desc`, `.footerTitle` and `.footerText`. Use `data-label` for accessible names and `data-i18n` for translated text nodes.
+- Keep static English fallback text and add English, Sinhala and Tamil values for each key in the shared dictionary. Use `.title` and `.desc` for every lesson. Include `.footerTitle` and `.footerText` only when there is supplementary content. Use `data-label` for accessible names and `data-i18n` for translated text nodes.
 
 ### Progress and appearance
 
@@ -288,6 +299,10 @@ When adding such blocks:
 Follow the README browser checks. Verify all original URLs and titles, video mappings, all course links, keyboard search and dialog navigation, restored progress, mobile layouts, translations and themes. Keep the URL inventory independent of catalogue generation. A missing or misdirected lesson blocks release.
 
 ## Change log
+
+### Academy lesson additions
+
+Added Basic 11, Advanced 8 and separate Spark and Telegram courses. For the Facebook share link, use the direct external action in Basic 11 with manual completion. Skip the YouTube API on that page.
 
 ### Appmaker Academy
 
