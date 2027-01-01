@@ -116,6 +116,7 @@ async function interactions() {
     await page.keyboard.press('Escape');
     assert.ok(await page.locator('#results').isHidden());
     await page.click('.feature a');
+    await page.waitForLoadState('domcontentloaded');
     assert.equal(page.url(),base+'Tutorial_Videos/basic-1.html');
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
     assert.equal(await page.locator('select').inputValue(),'si');
@@ -132,6 +133,7 @@ async function interactions() {
     assert.equal(await bar.getAttribute('value'),'1');
     assert.equal(await bar.getAttribute('max'),'10');
     await page.click('.brand');
+    await page.waitForLoadState('domcontentloaded');
     assert.equal(await page.locator('.feature a').getAttribute('href'),'Tutorial_Videos/basic-2.html');
     assert.equal(await page.locator('.feature progress').getAttribute('value'),'1');
     await page.click('.section-card button');
